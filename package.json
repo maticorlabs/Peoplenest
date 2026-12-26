@@ -1,0 +1,26 @@
+{
+  "name": "peoplenest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HR software for small and medium companies, used through WhatsApp and an installable web app",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node bin/server.js",
+    "build": "node bin/check.js",
+    "test": "npm run test:unit && npm run test:integration && npm run test:api && npm run test:e2e && npm run test:performance",
+    "test:unit": "node --test \"test/unit/*.test.js\"",
+    "test:integration": "node --test \"test/integration/*.test.js\"",
+    "test:api": "node --test \"test/api/*.test.js\"",
+    "test:e2e": "node --test --test-concurrency=1 \"test/e2e/*.test.js\"",
+    "test:performance": "node --test \"test/performance/*.test.js\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
