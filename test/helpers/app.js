@@ -44,6 +44,7 @@ export function client(app) {
       method,
       redirect: 'manual',
       headers: {
+        connection: 'close', // after a test that blocks for seconds, a reused connection could be one that the server is just closing
         ...(cookie ? { cookie } : {}),
         ...(csrf ? { 'x-csrf-token': csrf } : {}),
         ...(body !== undefined && !raw ? { 'content-type': 'application/json' } : {}),

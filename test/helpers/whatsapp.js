@@ -49,7 +49,7 @@ export function phone(app, { from = '491700000001', user = `U${from}` } = {}) {
   const post = async (value, { secret = SECRET, signature, numberId = NUMBER_ID, field = 'messages' } = {}) => {
     const body = JSON.stringify({ object: 'whatsapp_business_account', entry: [{ id: '1', changes: [{ field, value: { messaging_product: 'whatsapp', metadata: { phone_number_id: numberId }, ...value } }] }] });
     const reply = await fetch(`http://127.0.0.1:${app.port}/webhook/whatsapp`, {
-      method: 'POST', body, headers: { 'content-type': 'application/json', 'x-hub-signature-256': signature ?? `sha256=${hmacSha256(secret, body)}` },
+      method: 'POST', body, headers: { connection: 'close', 'content-type': 'application/json', 'x-hub-signature-256': signature ?? `sha256=${hmacSha256(secret, body)}` },
     });
     await app.whatsapp.idle();
     return reply.status;
